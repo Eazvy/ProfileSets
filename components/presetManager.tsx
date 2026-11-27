@@ -8,8 +8,8 @@ import { Button } from "@components/Button";
 import { Heading } from "@components/Heading";
 import { CogWheel } from "@components/Icons";
 import { classes } from "@utils/misc";
+import { findStoreLazy } from "@webpack";
 import { ContextMenuApi, Menu, openModal, React, SelectedGuildStore, TextInput, useStateFromStores } from "@webpack/common";
-import { ContextMenuStore } from "@webpack/common/stores";
 
 import { cl, settings } from "../index";
 import { exportPresets, ImportDecision, importPresets, savePreset } from "../utils/actions";
@@ -18,6 +18,9 @@ import { basePresets, clearBasePresets, deleteAllPresets, loadBasePresets, loadP
 import { DeleteAllProfilesModal, ImportProfilesModal } from "./modals";
 import { PresetList } from "./presetList";
 
+const ContextMenuStore = findStoreLazy("ContextMenuStore") as {
+    getContextMenu(): { target: EventTarget; } | null;
+};
 const CARDS_PER_PAGE_KEYS: ("cardsPerPage")[] = ["cardsPerPage"];
 
 type PresetManagerProps = {
